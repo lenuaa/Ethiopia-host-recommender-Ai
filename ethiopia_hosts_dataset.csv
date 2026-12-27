@@ -1,0 +1,151 @@
+name,city,area,skills,lat,lon
+INSA (Information Network Security Admin),Addis Ababa,Wollo Sefer,"['cybersecurity', 'networking', 'development']",8.989,38.7704
+Ethiopian Artificial Intelligence Institute (EAII),Addis Ababa,ICT Park / Bole,"['data science', 'development']",8.981,38.812
+Ministry of Innovation and Technology (MInT),Addis Ababa,Piassa / Arada,"['development', 'networking', 'data science', 'cybersecurity']",9.035,38.751
+Ethiopian IT Park (ICT Park),Addis Ababa,Tulu Dimtu,"['development', 'networking', 'data science', 'cybersecurity']",8.9782,38.8163
+iCog Labs,Addis Ababa,Bole,"['data science', 'development']",8.997,38.786
+Gebeya Inc.,Addis Ababa,Kazanchis,"['development', 'data science']",9.015,38.768
+IE Networks,Addis Ababa,Bole,"['networking', 'cybersecurity', 'development']",8.995,38.789
+Africom Technologies,Addis Ababa,ICT Park,"['development', 'networking']",8.98,38.814
+Apposit Ethiopia,Addis Ababa,Bole,"['development', 'data science']",8.999,38.783
+Addis Software,Addis Ababa,Wollo Sefer,['development'],8.991,38.772
+Minab IT Solutions (HQ),Addis Ababa,Bole,"['development', 'data science']",9.001,38.778
+360Ground,Addis Ababa,Bole,['development'],8.998,38.781
+Perago Information Systems,Addis Ababa,Bole,"['development', 'data science']",9.003,38.779
+ZalaTech,Addis Ababa,Bole,['development'],8.996,38.784
+DreamTech Ethiopia,Addis Ababa,Addis Ababa,"['development', 'data science']",9.006,38.765
+Yaltopia Software Technology,Addis Ababa,Addis Ababa,['development'],9.008,38.762
+Lersha (Green Agro),Addis Ababa,Bole,"['development', 'data science']",8.994,38.787
+Qene Technologies / Qene Games,Addis Ababa,Bole,['development'],9.002,38.78
+Yegara Host,Addis Ababa,Bole,"['networking', 'cybersecurity', 'development']",9.004,38.776
+Guzo Technologies,Addis Ababa,Addis Ababa,"['development', 'data science']",9.01,38.76
+Ablaze Labs,Addis Ababa,Addis Ababa,['development'],9.011,38.764
+BeBlocky,Addis Ababa,Addis Ababa,['development'],9.009,38.769
+ZayRide (ZayTech),Addis Ababa,Bole,"['development', 'data science']",8.993,38.791
+Opian Analytics,Addis Ababa,Addis Ababa,['data science'],9.014,38.761
+Transnational Computer Technology,Addis Ababa,Bole,"['networking', 'cybersecurity', 'development']",9.007,38.774
+ERP Software Technologies,Addis Ababa,Addis Ababa,"['development', 'data science']",9.013,38.758
+Zemel IT Systems,Addis Ababa,Addis Ababa,"['development', 'networking']",9.005,38.771
+iceaddis Innovation Hub,Addis Ababa,Kazanchis / Bole,"['development', 'data science']",9.016,38.77
+xHub Addis,Addis Ababa,Bole,"['development', 'data science']",9.0005,38.782
+iHUB Addis Ababa,Addis Ababa,Addis Ababa,"['development', 'data science']",9.0125,38.766
+Creative Hub Ethiopia (Addis),Addis Ababa,Piassa,['development'],9.031,38.753
+Alyah Innovation Hub,Addis Ababa,Addis Ababa,"['data science', 'development']",9.017,38.763
+Riftronix Ethiopia,Addis Ababa,Addis Ababa,"['development', 'data science']",9.0065,38.7675
+Wovera Software,Addis Ababa,Addis Ababa,['development'],9.0095,38.7595
+Quat Cloud Storage Ethiopia,Addis Ababa,Addis Ababa,"['networking', 'development', 'cybersecurity']",9.0045,38.7735
+Ethio Telecom HQ,Addis Ababa,Churchill Ave,"['networking', 'cybersecurity', 'data science']",9.0192,38.7525
+Safaricom Ethiopia HQ,Addis Ababa,Bole,"['networking', 'cybersecurity', 'data science']",8.991,38.78
+Raxio Data Centre Ethiopia,Addis Ababa,ICT Park,"['networking', 'cybersecurity']",8.976,38.818
+Wingu.africa Data Center,Addis Ababa,ICT Park,"['networking', 'cybersecurity']",8.9775,38.8155
+Kifiya Financial Technology,Addis Ababa,Airport Road / Bole,"['development', 'data science', 'cybersecurity']",8.992,38.785
+EthSwitch S.C.,Addis Ababa,Kazanchis,"['cybersecurity', 'networking', 'development']",9.0145,38.7665
+Chapa Financial Technologies,Addis Ababa,Bole,"['development', 'cybersecurity', 'data science']",8.9985,38.7875
+ArifPay Financial Technologies,Addis Ababa,Bole,"['development', 'cybersecurity']",9.0015,38.7845
+SantimPay Financial Solutions,Addis Ababa,Addis Ababa,"['development', 'cybersecurity']",9.0035,38.7795
+Premier Switch Solutions (PSS),Addis Ababa,Addis Ababa,"['cybersecurity', 'networking', 'development']",9.0115,38.7615
+Amole (Moneta Technologies),Addis Ababa,Bole,"['development', 'cybersecurity', 'data science']",8.9975,38.7805
+YenePay,Addis Ababa,Addis Ababa,"['development', 'cybersecurity']",9.0085,38.7655
+E-Birr Mobile Financial Services,Addis Ababa,Addis Ababa,"['development', 'networking', 'cybersecurity']",9.0055,38.7725
+Kacha Digital Financial Service,Addis Ababa,Addis Ababa,"['development', 'cybersecurity']",9.0075,38.7685
+YaYa Payment Instrument Issuer,Addis Ababa,Addis Ababa,"['development', 'cybersecurity']",9.0025,38.7755
+Ethiopian Airlines IT Directorate,Addis Ababa,Bole Airport,"['networking', 'cybersecurity', 'development', 'data science']",8.9779,38.7993
+Commercial Bank of Ethiopia (CBE) IT HQ,Addis Ababa,Sengatera / Churchill,"['cybersecurity', 'networking', 'data science', 'development']",9.0185,38.7515
+Awash Bank IT Directorate,Addis Ababa,Ras Abebe Aregay St,"['cybersecurity', 'networking', 'development', 'data science']",9.0165,38.7495
+Dashen Bank IT & Digital Banking,Addis Ababa,Sudan St,"['cybersecurity', 'networking', 'development', 'data science']",9.0155,38.7535
+Bank of Abyssinia IT HQ,Addis Ababa,Legehar / Mexico,"['cybersecurity', 'networking', 'development']",9.0135,38.7505
+Cooperative Bank of Oromia (COOP) IT,Addis Ababa,Africa Ave / Bole,"['development', 'data science', 'cybersecurity', 'networking']",9.0065,38.7665
+Wegagen Bank IT Dept,Addis Ababa,Stadium / Ras Mekonnen,"['networking', 'cybersecurity', 'development']",9.0145,38.7595
+Hibret Bank IT Directorate,Addis Ababa,Sengatera,"['networking', 'cybersecurity', 'development']",9.0175,38.7485
+Nib International Bank IT,Addis Ababa,Sengatera,"['networking', 'cybersecurity', 'development']",9.017,38.75
+Zemen Bank IT & Innovation,Addis Ababa,Kazanchis,"['development', 'cybersecurity', 'data science']",9.0155,38.7695
+Oromia Bank IT Directorate,Addis Ababa,Africa Ave / Bole,"['networking', 'cybersecurity', 'development']",9.004,38.77
+Bunna Bank IT Dept,Addis Ababa,Bole / 4 Kilo,"['networking', 'cybersecurity', 'development']",9.02,38.762
+Berhan Bank IT Dept,Addis Ababa,Bole,"['networking', 'cybersecurity', 'development']",9.003,38.777
+Abay Bank IT Dept,Addis Ababa,Atlas / Bole,"['networking', 'cybersecurity', 'development']",9.007,38.782
+Enat Bank IT Dept,Addis Ababa,Kazanchis,"['networking', 'cybersecurity']",9.016,38.767
+Lion International Bank IT,Addis Ababa,22 Mazoria,"['networking', 'cybersecurity']",9.015,38.785
+Development Bank of Ethiopia IT,Addis Ababa,Joseph Tito St,"['networking', 'data science', 'cybersecurity']",9.0165,38.764
+Amhara Bank IT Directorate,Addis Ababa,Legehar,"['networking', 'cybersecurity', 'development']",9.013,38.754
+Siinqee Bank IT Dept,Addis Ababa,Kazanchis,"['networking', 'cybersecurity', 'development']",9.014,38.7675
+Tsehay Bank IT Dept,Addis Ababa,Mexico,"['networking', 'cybersecurity']",9.0105,38.745
+ZamZam Bank IT Dept,Addis Ababa,Bole,"['networking', 'cybersecurity', 'development']",9.002,38.776
+Hijra Bank IT Dept,Addis Ababa,Olympia / Bole,"['networking', 'cybersecurity']",9.005,38.769
+National Bank of Ethiopia (NBE) IT,Addis Ababa,Sudan St,"['cybersecurity', 'data science', 'networking']",9.0195,38.7475
+Adama Science & Tech Univ (ASTU) ICT Hub,Adama,ASTU Campus,"['development', 'data science', 'networking', 'cybersecurity']",8.564,39.29
+Minab IT Solutions (Adama Team),Adama,Adama Center,"['development', 'data science']",8.54,39.27
+Ethio Telecom East/Adama Regional Office,Adama,Adama Center,"['networking', 'cybersecurity']",8.538,39.268
+CBE Adama District IT Support,Adama,Adama Center,"['networking', 'cybersecurity']",8.542,39.272
+Cooperative Bank of Oromia (Adama Regional IT),Adama,Adama,"['networking', 'development']",8.544,39.269
+Askual Tech,Hawassa,Hawassa Center,"['development', 'data science']",7.055,38.485
+Hawassa University TBIC (ICT Incubation),Hawassa,HU Main Campus,"['development', 'networking', 'data science', 'cybersecurity']",7.0504,38.4955
+Minab IT Solutions (Hawassa Team),Hawassa,Hawassa,['development'],7.06,38.478
+Ethio Telecom South Region (Hawassa),Hawassa,Piassa Hawassa,"['networking', 'cybersecurity']",7.058,38.472
+Sidama Bank IT & Regional Office,Hawassa,Hawassa,"['networking', 'cybersecurity', 'development']",7.053,38.479
+CBE Hawassa District IT,Hawassa,Hawassa,"['networking', 'cybersecurity']",7.056,38.475
+Pixel Addis Solutions (Bahir Dar Branch),Bahir Dar,Bahir Dar Center,"['development', 'data science']",11.585,37.385
+Bahir Dar University (BiT) ICT Hub,Bahir Dar,Poly Campus,"['development', 'networking', 'cybersecurity', 'data science']",11.597,37.396
+Minab IT Solutions (Bahir Dar Team),Bahir Dar,Bahir Dar,['development'],11.5742,37.3614
+Ethio Telecom North-West Region (Bahir Dar),Bahir Dar,Bahir Dar,"['networking', 'cybersecurity']",11.588,37.39
+Amhara Science & Tech Commission,Bahir Dar,Bahir Dar,"['development', 'networking', 'data science']",11.59,37.388
+CBE Bahir Dar District IT,Bahir Dar,Bahir Dar,"['networking', 'cybersecurity']",11.592,37.386
+Mekelle University / MIT ICT Hub,Mekelle,Endayesus / MIT,"['development', 'networking', 'data science', 'cybersecurity']",13.48,39.485
+Minab IT Solutions (Mekelle Team),Mekelle,Mekelle Center,['development'],13.4967,39.4753
+Ethio Telecom North Region (Mekelle),Mekelle,Mekelle,"['networking', 'cybersecurity']",13.495,39.47
+Wegagen / Lion Bank Mekelle IT Hub,Mekelle,Mekelle,"['networking', 'cybersecurity']",13.498,39.473
+Dire Dawa University ICT Center,Dire Dawa,DDU Campus,"['development', 'networking', 'data science']",9.615,41.84
+Minab IT Solutions (Dire Dawa Team),Dire Dawa,Kezira,['development'],9.6009,41.8501
+Ethio Telecom East Region (Dire Dawa),Dire Dawa,Dire Dawa,"['networking', 'cybersecurity']",9.595,41.86
+CBE Dire Dawa District IT,Dire Dawa,Kezira,"['networking', 'cybersecurity']",9.602,41.853
+Haramaya University ICT & Innovation,Haramaya,Main Campus,"['development', 'networking', 'data science']",9.42,42.035
+Jimma University Innovation (JU-IIC),Jimma,Main Campus,"['development', 'data science', 'networking', 'cybersecurity']",7.68,36.85
+Creative Hub Jimma,Jimma,Jimma Center,['development'],7.6734,36.8344
+Ethio Telecom South-West Region (Jimma),Jimma,Jimma,"['networking', 'cybersecurity']",7.675,36.837
+CBE Jimma District IT,Jimma,Jimma,"['networking', 'cybersecurity']",7.671,36.835
+University of Gondar ICT Center,Gondar,Maraki Campus,"['development', 'networking', 'cybersecurity', 'data science']",12.603,37.4521
+ZayRide Tech Operations (Gondar),Gondar,Gondar Center,"['development', 'data science']",12.608,37.465
+Ethio Telecom Gondar Regional Office,Gondar,Piassa Gondar,"['networking', 'cybersecurity']",12.61,37.46
+Wollo University ICT Incubation Center,Dessie,Dessie Campus,"['development', 'networking', 'data science']",11.1333,39.6333
+Ethio Telecom North-East Region (Dessie),Dessie,Dessie,"['networking', 'cybersecurity']",11.135,39.636
+Minab IT Solutions (Kombolcha Team),Kombolcha,Kombolcha,['development'],11.0815,39.7434
+Wollo Univ KIOT (Kombolcha Tech Campus),Kombolcha,KIOT Campus,"['development', 'networking', 'cybersecurity']",11.085,39.74
+Addis Ababa University (AAU) ICT & Tech Hub,Addis Ababa,4 Kilo / 5 Kilo,"['development', 'data science', 'cybersecurity', 'networking']",9.0331,38.763
+AASTU ICT & Incubation Center,Addis Ababa,Kilinto / Akaki,"['development', 'data science', 'cybersecurity', 'networking']",8.885,38.81
+Ethiopian Civil Service Univ ICT Center,Addis Ababa,CMC,"['networking', 'development', 'data science']",9.021,38.835
+Debre Berhan University ICT Center,Debre Berhan,DBU Campus,"['development', 'networking', 'data science']",9.6795,39.5326
+Minab IT & DBU Tech Linkage,Debre Berhan,Debre Berhan,['development'],9.681,39.535
+Jigjiga University ICT Center,Jigjiga,JJU Campus,"['development', 'networking', 'data science']",9.35,42.8
+Ethio Telecom Somali Region (Jigjiga),Jigjiga,Jigjiga,"['networking', 'cybersecurity']",9.353,42.796
+Arba Minch University ICT & Tech Hub,Arba Minch,Main Campus,"['development', 'networking', 'data science']",6.065,37.56
+Wolaita Sodo University ICT Directorate,Wolaita Sodo,Sodo Campus,"['development', 'networking', 'data science']",6.86,37.76
+Dilla University ICT Center,Dilla,Dilla Campus,"['development', 'networking']",6.41,38.31
+Ambo University ICT & Technology Hub,Ambo,Ambo Campus,"['development', 'networking', 'data science']",8.9833,37.85
+Wollega University ICT Directorate,Nekemte,Nekemte Campus,"['development', 'networking', 'data science']",9.0833,36.55
+Ethio Telecom West Region (Nekemte),Nekemte,Nekemte,"['networking', 'cybersecurity']",9.085,36.552
+Wolkite University ICT Center,Wolkite,Gubrie Campus,"['development', 'networking', 'data science']",8.2833,37.7833
+Axum University ICT Directorate,Axum,Axum Campus,"['development', 'networking']",14.1211,38.7234
+Adigrat University ICT Center,Adigrat,Adigrat Campus,"['development', 'networking']",14.277,39.462
+Semera University ICT Directorate,Semera,Semera Campus,"['development', 'networking']",11.7956,41.0086
+Ethio Telecom Afar Region (Semera),Semera,Semera,"['networking', 'cybersecurity']",11.792,41.006
+Gambella University ICT Center,Gambella,Gambella Campus,"['development', 'networking']",8.25,34.5833
+Assosa University ICT Directorate,Assosa,Assosa Campus,"['development', 'networking']",10.0667,34.5333
+Debre Markos University ICT Hub,Debre Markos,DMU Campus,"['development', 'networking', 'data science']",10.35,37.7333
+Debre Tabor University ICT Center,Debre Tabor,DTU Campus,"['development', 'networking']",11.85,38.0167
+Woldia University ICT Directorate,Woldia,Woldia Campus,"['development', 'networking']",11.8333,39.6
+Injibara University ICT Center,Injibara,Injibara Campus,"['development', 'networking']",10.95,36.9333
+Arsi University ICT Directorate,Asella,Asella Campus,"['development', 'networking', 'data science']",7.95,39.1333
+Bule Hora University ICT Center,Bule Hora,BHU Campus,"['development', 'networking']",5.6333,38.2333
+Madda Walabu University ICT Center,Bale Robe,Robe Campus,"['development', 'networking']",7.1167,40.0
+Mettu University ICT Directorate,Mettu,Mettu Campus,"['development', 'networking']",8.3,35.5833
+Mizan-Tepi University ICT Center,Mizan Teferi,Mizan Campus,"['development', 'networking']",6.9833,35.5833
+Bonga University ICT Directorate,Bonga,Bonga Campus,"['development', 'networking']",7.2667,36.2333
+Wachemo University ICT Hub,Hosaena,Hosaena Campus,"['development', 'networking', 'data science']",7.55,37.85
+Werabe University ICT Center,Werabe,Werabe Campus,"['development', 'networking']",7.85,38.1833
+Oda Bultum University ICT Center,Chiro,Chiro Campus,"['development', 'networking']",9.07,40.8667
+Kebri Dehar University ICT Center,Kebri Dehar,KDU Campus,"['development', 'networking']",6.7333,44.2667
+Jinka University ICT Center,Jinka,Jinka Campus,"['development', 'networking']",5.7833,36.5667
+Raya University ICT Center,Maichew,Maichew Campus,"['development', 'networking']",12.7833,39.5333
+Salale University ICT Center,Fiche,Fiche Campus,"['development', 'networking']",9.8,38.7333
+Debark University ICT Center,Debark,Debark Campus,"['development', 'networking']",13.15,37.898
+Dambi Dollo University ICT Center,Dambi Dollo,DaDU Campus,"['development', 'networking']",8.5333,34.8
+Borana University ICT Center,Yabelo,Yabelo Campus,"['development', 'networking']",4.8833,38.0833
