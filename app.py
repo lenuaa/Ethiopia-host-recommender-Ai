@@ -220,7 +220,6 @@ CITY_FALLBACK = {
     "dambi dollo": (8.5333, 34.8000), "yabelo": (4.8833, 38.0833),
 }
 
-@st.cache_data
 def load_hosts():
     df = pd.read_csv("ethiopia_hosts_dataset.csv")
     df["skills"] = df["skills"].apply(lambda x: ast.literal_eval(x) if isinstance(x, str) else x)
@@ -362,10 +361,10 @@ with col1:
                     "distance_km": round(dist_km, 2),
                 })
 
-        results = sorted(results, key=lambda x: (-x["matched"], x["distance_km"]))[:5]
+        results = sorted(results, key=lambda x: (-x["matched"], x["distance_km"]))[:10]
 
         if results:
-            st.subheader("🎯 Top 5 Recommended Hosts")
+            st.subheader("🎯 Top Recommended Hosts")
             u_lat, u_lon = st.session_state.user_coords
             for i, org in enumerate(results, 1):
                 skills_html = "".join(
@@ -405,26 +404,29 @@ with col2:
         name="Google Hybrid (Satellite + Streets)"
     )
 
-    # Extra map layers (switchable in top-right corner of map)
+    # Extra map layers (show=False so they don't cover Google Hybrid by default)
     folium.TileLayer(
         tiles="https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}",
         attr="Google",
         name="Google Street Map",
-        overlay=False
+        overlay=False,
+        show=False
     ).add_to(m)
 
     folium.TileLayer(
         tiles="https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}",
         attr="Google",
         name="Google Satellite Only",
-        overlay=False
+        overlay=False,
+        show=False
     ).add_to(m)
 
     folium.TileLayer(
         tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
         attr="Esri",
         name="Esri Street Map (Backup)",
-        overlay=False
+        overlay=False,
+        show=False
     ).add_to(m)
 
     folium.LayerControl().add_to(m)
