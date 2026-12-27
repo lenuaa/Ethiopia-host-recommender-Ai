@@ -5,31 +5,30 @@ from geopy.distance import geodesic
 from geopy.geocoders import Nominatim
 import pandas as pd
 import streamlit as st
-st.markdown("""
+from streamlit_folium import st_folium
+from streamlit_js_eval import get_geolocation
 
+st.set_page_config(page_title="Ethiopia Student Host AI Agent", page_icon="🇪🇹", layout="wide")
+
+st.markdown("""
 <style>
-/* 1. Change Page Background */
 .stApp {
     background: radial-gradient(circle at top right, #064e3b 0%, #0f172a 45%, #020617 100%);
     background-attachment: fixed;
 }
-
-/* Make Streamlit's top bar transparent so the background goes all the way up */
 header[data-testid="stHeader"] {
     background: transparent;
 }
-
-/* 2. New Glass-Style Centered Header */
 .hero-box {
     background: rgba(255, 255, 255, 0.05);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    padding: 32px 28px;
+    padding: 28px 28px;
     border-radius: 20px;
     border: 1px solid rgba(56, 189, 248, 0.25);
     border-top: 4px solid #10b981;
     text-align: center;
-    margin-bottom: 26px;
+    margin-bottom: 24px;
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
 }
 .hero-badge {
@@ -46,7 +45,7 @@ header[data-testid="stHeader"] {
     margin-bottom: 10px;
 }
 .hero-title {
-    font-size: 2.3rem;
+    font-size: 2.2rem;
     font-weight: 800;
     background: linear-gradient(90deg, #ffffff, #38bdf8, #34d399);
     -webkit-background-clip: text;
@@ -54,13 +53,56 @@ header[data-testid="stHeader"] {
     margin: 0 0 8px 0;
 }
 .hero-sub {
-    font-size: 1.02rem;
+    font-size: 1rem;
     color: #cbd5e1;
     margin: 0 auto;
     max-width: 680px;
 }
-
-/* Keep your buttons, host cards, and map frame styled */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: rgba(15, 23, 42, 0.65) !important;
+    border: 1px solid rgba(56, 189, 248, 0.25) !important;
+    border-radius: 18px !important;
+    padding: 18px 20px !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35) !important;
+    backdrop-filter: blur(10px);
+}
+.panel-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #f8fafc;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid rgba(16, 185, 129, 0.35);
+}
+.step-num {
+    background: linear-gradient(135deg, #0284c7, #10b981);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 8px;
+}
+.stTextInput label p {
+    color: #cbd5e1 !important;
+    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+}
+.stTextInput div[data-baseweb="input"] {
+    background-color: rgba(30, 41, 59, 0.9) !important;
+    border: 1.5px solid #334155 !important;
+    border-radius: 12px !important;
+    padding: 4px 8px !important;
+}
+.stTextInput div[data-baseweb="input"]:focus-within {
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2) !important;
+}
+.stTextInput input {
+    color: #ffffff !important;
+}
 .stButton > button {
     background: linear-gradient(90deg, #0284c7, #10b981);
     color: white;
@@ -74,104 +116,20 @@ header[data-testid="stHeader"] {
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
     color: white;
+}
+.pin-card {
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-left: 4px solid #10b981;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    color: #a7f3d0;
+    font-size: 0.9rem;
+    font-weight: 600;
 }
 .host-card {
     background: rgba(30, 41, 59, 0.85);
-    border: 1px solid #334155;
-    border-left: 5px solid #10b981;
-    border-radius: 12px;
-    padding: 14px 16px;
-    margin-bottom: 12px;
-    transition: transform 0.15s ease, border-color 0.15s ease;
-}
-.host-card:hover {
-    transform: translateX(4px);
-    border-color: #38bdf8;
-}
-.host-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
-}
-.host-name {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #f8fafc;
-}
-.dist-badge {
-    background: rgba(16, 185, 129, 0.18);
-    color: #34d399;
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    white-space: nowrap;
-}
-.host-loc {
-    font-size: 0.88rem;
-    color: #94a3b8;
-    margin-bottom: 8px;
-}
-.skill-pill {
-    display: inline-block;
-    background: rgba(56, 189, 248, 0.15);
-    color: #7dd3fc;
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    padding: 2px 9px;
-    border-radius: 6px;
-    font-size: 0.78rem;
-    margin-right: 6px;
-    margin-top: 4px;
-}
-iframe {
-    border-radius: 14px !important;
-    border: 2px solid #334155 !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
-}
-</style>
-""", unsafe_allow_html=True)
-from streamlit_folium import st_folium
-
-st.set_page_config(page_title="Ethiopia Student Host AI Agent", page_icon="🇪🇹", layout="wide")
-
-st.markdown("""
-<style>
-.hero-box {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #065f46 100%);
-    padding: 24px 28px;
-    border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    margin-bottom: 22px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-}
-.hero-title {
-    font-size: 2rem;
-    font-weight: 800;
-    color: #ffffff;
-    margin: 0 0 6px 0;
-}
-.hero-sub {
-    font-size: 1rem;
-    color: #cbd5e1;
-    margin: 0;
-}
-.stButton > button {
-    background: linear-gradient(90deg, #0284c7, #10b981);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    padding: 0.55rem 1.2rem;
-    font-weight: 600;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-.stButton > button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
-    color: white;
-}
-.host-card {
-    background: #1e293b;
     border: 1px solid #334155;
     border-left: 5px solid #10b981;
     border-radius: 12px;
@@ -275,43 +233,98 @@ def geocode_place(place):
         pass
     return None, None
 
+def reverse_geocode(coords):
+    try:
+        geolocator = Nominatim(user_agent="ethiopia_host_gps_reverse")
+        loc = geolocator.reverse(coords, timeout=8, language="en")
+        if loc:
+            addr = loc.raw.get("address", {})
+            parts = [
+                addr.get("suburb") or addr.get("neighbourhood") or addr.get("road"),
+                addr.get("city") or addr.get("town") or addr.get("state"),
+                addr.get("country")
+            ]
+            clean = ", ".join([p for p in parts if p])
+            return clean if clean else loc.address
+    except Exception:
+        pass
+    return None
+
 hosts_df = load_hosts()
 
 if "user_coords" not in st.session_state:
     st.session_state.user_coords = None
 if "last_map_click" not in st.session_state:
     st.session_state.last_map_click = None
+if "last_gps_coords" not in st.session_state:
+    st.session_state.last_gps_coords = None
+if "location_label" not in st.session_state:
+    st.session_state.location_label = None
 
 st.markdown("""
 <div class="hero-box">
-<div class="hero-title">🎓 Ethiopia Computing Host Organization Agent</div>
-<p class="hero-sub">Enter your computing skills and click on the map (or type your Ethiopian city) to find the closest host organizations.</p>
+<div class="hero-badge">🇪🇹 AI Internship & Host Matcher</div>
+<div class="hero-title">Ethiopia Computing Host Organization Agent</div>
+<p class="hero-sub">Enter your computing skills and turn on GPS, type your city, or click on the map to discover the closest host organizations.</p>
 </div>
 """, unsafe_allow_html=True)
 
 col1, col2 = st.columns([1, 1.4])
 
 with col1:
-    st.subheader("1️⃣ Student Information")
-    raw_skills = st.text_input(
-        "What is your computing skill? (separate multiple with commas)",
-        placeholder="e.g., cybersecurity, data science, development, networking"
-    )
+    with st.container(border=True):
+        st.markdown(
+            '<div class="panel-header"><span class="step-num">STEP 1</span> Student Information</div>',
+            unsafe_allow_html=True
+        )
 
-    place_input = st.text_input(
-        "Or type your city / area in Ethiopia:",
-        placeholder="e.g., Adama, Hawassa, Bole Addis Ababa"
-    )
-    if st.button("📍 Find My City / Area") and place_input:
-        coords, label = geocode_place(place_input)
-        if coords:
-            st.session_state.user_coords = coords
-            st.success(f"Location set to: {label}")
+        raw_skills = st.text_input(
+            "💻 What is your computing skill? (separate multiple with commas)",
+            placeholder="e.g., cybersecurity, data science, development, networking"
+        )
+
+        # --- NEW LIVE GPS LOCATION FEATURE ---
+        use_gps = st.toggle("📡 Open My Live GPS Location (Auto-Detect)")
+        if use_gps:
+            loc = get_geolocation()
+            if loc and "error" in loc:
+                if loc["error"]["code"] == 1:
+                    st.error("❌ Location permission denied. Please allow location in your browser, or click on the map.")
+                else:
+                    st.warning(f"⚠️ GPS unavailable: {loc['error']['message']}")
+            elif loc and "coords" in loc:
+                gps_coords = (loc["coords"]["latitude"], loc["coords"]["longitude"])
+                if gps_coords != st.session_state.last_gps_coords:
+                    st.session_state.last_gps_coords = gps_coords
+                    st.session_state.user_coords = gps_coords
+                    st.session_state.location_label = reverse_geocode(gps_coords) or "Live GPS Location"
+                    st.rerun()
+            else:
+                st.info("⏳ Waiting for browser location permission...")
         else:
-            st.error("City not found. Please click directly on the map!")
+            st.session_state.last_gps_coords = None
 
-    if st.session_state.user_coords:
-        st.info(f"📌 Current Pin: {st.session_state.user_coords[0]:.4f}, {st.session_state.user_coords[1]:.4f}")
+        place_input = st.text_input(
+            "🏙️ Or type your city / area in Ethiopia:",
+            placeholder="e.g., Adama, Hawassa, Bole Addis Ababa"
+        )
+
+        if st.button("📍 Find My City / Area", use_container_width=True) and place_input:
+            coords, label = geocode_place(place_input)
+            if coords:
+                st.session_state.user_coords = coords
+                st.session_state.location_label = label
+                st.success(f"Location set to: {label}")
+            else:
+                st.error("City not found. Please click directly on the map!")
+
+        if st.session_state.user_coords:
+            lat, lon = st.session_state.user_coords
+            loc_text = f" ({st.session_state.location_label})" if st.session_state.location_label else ""
+            st.markdown(
+                f'<div class="pin-card">📌 Active Location{loc_text}: {lat:.4f}, {lon:.4f}</div>',
+                unsafe_allow_html=True
+            )
 
     results = []
     if raw_skills.strip() and st.session_state.user_coords:
@@ -357,9 +370,12 @@ with col1:
             st.warning("No matching host organizations found. Try: cybersecurity, data science, development, or networking.")
 
 with col2:
-    st.subheader("2️⃣ Click Map to Pick Location (or View Results)")
+    st.markdown(
+        '<div class="panel-header"><span class="step-num">STEP 2</span> Click Map or View Results</div>',
+        unsafe_allow_html=True
+    )
     center = st.session_state.user_coords if st.session_state.user_coords else [9.1450, 40.4897]
-    zoom = 12 if st.session_state.user_coords else 6
+    zoom = 13 if st.session_state.user_coords else 6
 
     m = folium.Map(
         location=center,
@@ -371,7 +387,7 @@ with col2:
     if st.session_state.user_coords:
         folium.Marker(
             st.session_state.user_coords,
-            popup="You are here",
+            popup="You are here (Current Location)",
             icon=folium.Icon(color="blue", icon="user")
         ).add_to(m)
 
@@ -393,4 +409,5 @@ with col2:
         if clicked != st.session_state.last_map_click:
             st.session_state.last_map_click = clicked
             st.session_state.user_coords = clicked
+            st.session_state.location_label = "Selected on Map"
             st.rerun()
