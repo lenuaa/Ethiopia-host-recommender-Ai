@@ -177,7 +177,22 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
     margin-right: 6px;
     margin-top: 4px;
 }
-iframe {
+.gmap-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #34d399 !important;
+    text-decoration: none;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+.gmap-link:hover {
+    background: rgba(16, 185, 129, 0.25);
+}
+iframe[title="streamlit_folium.st_folium"] {
     border-radius: 14px !important;
     border: 2px solid #334155 !important;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
@@ -190,7 +205,7 @@ STANDARD_SKILLS = ["cybersecurity", "data science", "development", "networking"]
 CITY_FALLBACK = {
     "addis ababa": (9.0054, 38.7636), "adama": (8.5400, 39.2700), "hawassa": (7.0504, 38.4955),
     "bahir dar": (11.5742, 37.3614), "mekelle": (13.4967, 39.4753), "dire dawa": (9.6009, 41.8501),
-    "haramaya": (9.4200, 42.0350), "jimma": (7.6734, 36.8344), "gondar": (12.6030, 37.4521),
+    "haramaya": (9.4200, 42.0350), "jimma": (7.6735, 36.8340), "gondar": (12.6030, 37.4521),
     "dessie": (11.1333, 39.6333), "kombolcha": (11.0815, 39.7434), "debre berhan": (9.6795, 39.5326),
     "jigjiga": (9.3500, 42.8000), "arba minch": (6.0333, 37.5500), "wolaita sodo": (6.8600, 37.7600),
     "dilla": (6.4100, 38.3100), "ambo": (8.9833, 37.8500), "nekemte": (9.0833, 36.5500),
@@ -265,7 +280,7 @@ st.markdown("""
 <div class="hero-box">
 <div class="hero-badge">🇪🇹 AI Internship & Host Matcher</div>
 <div class="hero-title">Ethiopia Computing Host Organization Agent</div>
-<p class="hero-sub">Enter your computing skills and turn on GPS, type your city, or click on the map to discover the closest host organizations.</p>
+<p class="hero-sub">Enter your computing skills and turn on GPS, type your city, or click on Google Maps to discover the closest host organizations.</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -283,13 +298,13 @@ with col1:
             placeholder="e.g., cybersecurity, data science, development, networking"
         )
 
-        # --- NEW LIVE GPS LOCATION FEATURE ---
         use_gps = st.toggle("📡 Open My Live GPS Location (Auto-Detect)")
+
         if use_gps:
             loc = get_geolocation()
             if loc and "error" in loc:
                 if loc["error"]["code"] == 1:
-                    st.error("❌ Location permission denied. Please allow location in your browser, or click on the map.")
+                    st.error("❌ Location permission denied. Turn off GPS to type your city or click the map.")
                 else:
                     st.warning(f"⚠️ GPS unavailable: {loc['error']['message']}")
             elif loc and "coords" in loc:
@@ -303,20 +318,18 @@ with col1:
                 st.info("⏳ Waiting for browser location permission...")
         else:
             st.session_state.last_gps_coords = None
-
-        place_input = st.text_input(
-            "🏙️ Or type your city / area in Ethiopia:",
-            placeholder="e.g., Adama, Hawassa, Bole Addis Ababa"
-        )
-
-        if st.button("📍 Find My City / Area", use_container_width=True) and place_input:
-            coords, label = geocode_place(place_input)
-            if coords:
-                st.session_state.user_coords = coords
-                st.session_state.location_label = label
-                st.success(f"Location set to: {label}")
-            else:
-                st.error("City not found. Please click directly on the map!")
+            place_input = st.text_input(
+                "🏙️ Or type your city / area in Ethiopia:",
+                placeholder="e.g., Adama, Hawassa, Jimma, Bole Addis Ababa"
+            )
+            if st.button("📍 Find My City / Area", use_container_width=True) and place_input:
+                coords, label = geocode_place(place_input)
+                if coords:
+                    st.session_state.user_coords = coords
+                    st.session_state.location_label = label
+                    st.success(f"Location set to: {label}")
+                else:
+                    st.error("City not found. Please click directly on the map!")
 
         if st.session_state.user_coords:
             lat, lon = st.session_state.user_coords
@@ -325,6 +338,9 @@ with col1:
                 f'<div class="pin-card">📌 Active Location{loc_text}: {lat:.4f}, {lon:.4f}</div>',
                 unsafe_allow_html=True
             )
+
+    if st.session_state.user_coords and not raw_skills.strip():
+        st.info("👆 Location ready! Now type your computing skill above (e.g., development, networking, cybersecurity, data science) to see the nearest hosts.")
 
     results = []
     if raw_skills.strip() and st.session_state.user_coords:
@@ -350,11 +366,13 @@ with col1:
 
         if results:
             st.subheader("🎯 Top 5 Recommended Hosts")
+            u_lat, u_lon = st.session_state.user_coords
             for i, org in enumerate(results, 1):
                 skills_html = "".join(
                     f'<span class="skill-pill">{s.strip()}</span>'
                     for s in org["skills"].split(",")
                 )
+                gmap_url = f"https://www.google.com/maps/dir/?api=1&origin={u_lat},{u_lon}&destination={org['lat']},{org['lon']}"
                 st.markdown(
                     f'<div class="host-card">'
                     f'<div class="host-header">'
@@ -363,6 +381,7 @@ with col1:
                     f'</div>'
                     f'<div class="host-loc">📍 {org["city"]} — {org["area"]}</div>'
                     f'<div>{skills_html}</div>'
+                    f'<a class="gmap-link" href="{gmap_url}" target="_blank">🧭 Directions in Google Maps</a>'
                     f'</div>',
                     unsafe_allow_html=True
                 )
@@ -371,18 +390,44 @@ with col1:
 
 with col2:
     st.markdown(
-        '<div class="panel-header"><span class="step-num">STEP 2</span> Click Map or View Results</div>',
+        '<div class="panel-header"><span class="step-num">STEP 2</span> Google Map (Click Location or View Results)</div>',
         unsafe_allow_html=True
     )
     center = st.session_state.user_coords if st.session_state.user_coords else [9.1450, 40.4897]
-    zoom = 13 if st.session_state.user_coords else 6
+    zoom = 14 if st.session_state.user_coords else 6
 
+    # Default: Google Hybrid (Satellite + Exact Streets & Place Labels)
     m = folium.Map(
         location=center,
         zoom_start=zoom,
-        tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
-        attr="Tiles &copy; Esri"
+        tiles="https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}",
+        attr="Google",
+        name="Google Hybrid (Satellite + Streets)"
     )
+
+    # Extra map layers (switchable in top-right corner of map)
+    folium.TileLayer(
+        tiles="https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}",
+        attr="Google",
+        name="Google Street Map",
+        overlay=False
+    ).add_to(m)
+
+    folium.TileLayer(
+        tiles="https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}",
+        attr="Google",
+        name="Google Satellite Only",
+        overlay=False
+    ).add_to(m)
+
+    folium.TileLayer(
+        tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+        attr="Esri",
+        name="Esri Street Map (Backup)",
+        overlay=False
+    ).add_to(m)
+
+    folium.LayerControl().add_to(m)
 
     if st.session_state.user_coords:
         folium.Marker(
@@ -392,9 +437,11 @@ with col2:
         ).add_to(m)
 
     for org in results:
+        u_lat, u_lon = st.session_state.user_coords
+        gmap_url = f"https://www.google.com/maps/dir/?api=1&origin={u_lat},{u_lon}&destination={org['lat']},{org['lon']}"
         folium.Marker(
             [org["lat"], org["lon"]],
-            popup=f"<b>{org['name']}</b><br>{org['city']} ({org['distance_km']} km)",
+            popup=f"<b>{org['name']}</b><br>{org['city']} ({org['distance_km']} km)<br><a href='{gmap_url}' target='_blank'>Open in Google Maps</a>",
             icon=folium.Icon(color="green", icon="briefcase")
         ).add_to(m)
 
